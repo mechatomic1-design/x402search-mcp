@@ -2,7 +2,7 @@
 // it never pays for or calls the paid /api/v1/search route and never sends payment headers.
 import { CATEGORY_ORDER, CATEGORY_SLUGS, buildSlugs, canonCategory } from "./slugs.mjs";
 
-export const DEFAULT_API_URL = "https://x402search-staging.mechatomic1.workers.dev";
+export const DEFAULT_API_URL = "https://x402search.com";
 export const DETAIL_SITE = "https://x402search.com";
 
 export interface Endpoint {

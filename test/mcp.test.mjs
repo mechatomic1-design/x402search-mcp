@@ -8,7 +8,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const API = process.env.X402SEARCH_API_URL || "https://x402search-staging.mechatomic1.workers.dev";
+const API = process.env.X402SEARCH_API_URL || "https://x402search.com";
 let client, transport;
 const call = async (name, args = {}) => {
   const r = await client.callTool({ name, arguments: args });
@@ -47,11 +47,14 @@ test("search_x402_apis returns real results; filters verified_only, category slu
   assert.equal(none.data.total_matches, 0);
 });
 
+const liveStats = async () => (await fetch(API + "/api/v1/stats")).json();
+
 test("list_x402_categories returns 6 categories summing to the index size", async () => {
   const r = await call("list_x402_categories");
+  const live = await liveStats();
   assert.equal(r.data.categories.length, 6);
-  assert.equal(r.data.categories.reduce((a, c) => a + c.indexed, 0), 619);
-  assert.equal(r.data.categories.reduce((a, c) => a + c.live_verified_402, 0), 554);
+  assert.equal(r.data.categories.reduce((a, c) => a + c.indexed, 0), live.endpoints_indexed);
+  assert.equal(r.data.categories.reduce((a, c) => a + c.live_verified_402, 0), live.live_verified_402);
 });
 
 test("get_x402_endpoint by slug and by URL; unknown slug is a tool error", async () => {
@@ -75,22 +78,23 @@ test("get_x402_endpoint by slug and by URL; unknown slug is a tool error", async
 
 test("get_x402_stats matches the live index", async () => {
   const r = await call("get_x402_stats");
-  assert.equal(r.data.endpoints_indexed, 619);
-  assert.equal(r.data.live_verified_402, 554);
-  assert.equal(r.data.slugged_endpoints, 619);
+  const live = await liveStats();
+  assert.equal(r.data.endpoints_indexed, live.endpoints_indexed);
+  assert.equal(r.data.live_verified_402, live.live_verified_402);
+  assert.equal(r.data.slugged_endpoints, live.endpoints_indexed);
 });
 
-test("slug parity: MCP slugs equal the x402search Worker slugs for all 619 endpoints", async () => {
+test("slug parity: MCP slugs equal the x402search Worker slugs for every indexed endpoint", async () => {
   const { buildSlugs } = await import("../dist/slugs.mjs");
   const idx = await (await fetch(API + "/api/v1/index")).json();
   const mine = buildSlugs(idx.endpoints);
   for (const e of idx.endpoints) assert.equal(mine.byId.get(e.id), e.slug, e.id);
 });
 
-test("package metadata: MIT, bin entry, default staging API URL documented", () => {
+test("package metadata: MIT, bin entry, default API URL documented", () => {
   const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
   assert.equal(pkg.name, "@x402search/mcp");
   assert.equal(pkg.license, "MIT");
   assert.equal(pkg.bin["x402search-mcp"], "dist/index.js");
-  assert.match(readFileSync(path.join(root, "dist", "client.js"), "utf8"), /https:\/\/x402search-staging\.mechatomic1\.workers\.dev/);
+  assert.match(readFileSync(path.join(root, "dist", "client.js"), "utf8"), /https:\/\/x402search\.com/);
 });

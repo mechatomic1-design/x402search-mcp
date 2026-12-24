@@ -1,6 +1,7 @@
 # x402search MCP server
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![x402search MCP server on Glama](https://glama.ai/mcp/servers/mechatomic1-design/x402search-mcp/badges/score.svg)](https://glama.ai/mcp/servers/mechatomic1-design/x402search-mcp)
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server that lets AI agents (Claude Desktop, Cursor, and any MCP client) discover **live-verified pay-per-call x402 APIs** from [x402search](https://x402search.com).
 
@@ -22,7 +23,7 @@ Requires Node.js 20 or newer.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `X402SEARCH_API_URL` | `https://x402search-staging.mechatomic1.workers.dev` | Base URL of the x402search API. The default points at the live staging deployment so the server works out of the box today. Switch it to `https://x402search.com` once that domain is live. |
+| `X402SEARCH_API_URL` | `https://x402search.com` | Base URL of the x402search API. |
 
 ## Tools
 
@@ -47,7 +48,7 @@ Edit `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/
     "x402search": {
       "command": "node",
       "args": ["/absolute/path/to/x402search-mcp/dist/index.js"],
-      "env": { "X402SEARCH_API_URL": "https://x402search-staging.mechatomic1.workers.dev" }
+      "env": { "X402SEARCH_API_URL": "https://x402search.com" }
     }
   }
 }
@@ -63,7 +64,7 @@ Add to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project):
     "x402search": {
       "command": "node",
       "args": ["/absolute/path/to/x402search-mcp/dist/index.js"],
-      "env": { "X402SEARCH_API_URL": "https://x402search-staging.mechatomic1.workers.dev" }
+      "env": { "X402SEARCH_API_URL": "https://x402search.com" }
     }
   }
 }
@@ -76,7 +77,7 @@ Any client that supports stdio servers can launch:
 ```
 command: node
 args:    ["/absolute/path/to/x402search-mcp/dist/index.js"]
-env:     X402SEARCH_API_URL=https://x402search-staging.mechatomic1.workers.dev
+env:     X402SEARCH_API_URL=https://x402search.com
 ```
 
 Manual smoke test from a shell (JSON-RPC over stdio):
