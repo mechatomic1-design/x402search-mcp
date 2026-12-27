@@ -135,6 +135,8 @@ npm test            # builds, then runs the real server over stdio against the l
 
 - [awesome-x402-apis](https://github.com/mechatomic1-design/awesome-x402-apis) — curated, delivery-verified directory of x402 APIs.
 
+Agent instructions: [AGENTS.md](AGENTS.md). Discovery filters on the free index: `wallet=privy|binance-baw|ows|coinbase|stellar-oz` and `protocol=x402|mpp|dual` at https://x402search.com/api/v1/index. See also https://x402search.com/AGENTS.md.
+
 ## License
 
 MIT © 2026 Overload Studio (Alberta, Canada)
