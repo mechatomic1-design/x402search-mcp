@@ -5,11 +5,15 @@
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/mechatomic1-design/x402search-mcp)
 [![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers)
 
-A [Model Context Protocol](https://modelcontextprotocol.io) server that lets AI agents (Claude Desktop, Cursor, and any MCP client) discover **live-verified pay-per-call x402 APIs** from [x402search](https://x402search.com).
+Read-only MCP server for x402search.com. Lets AI agents search 1,570 indexed x402 and MPP endpoints (1,499 live-verified HTTP 402) and filter by wallet or payment rail without spending funds.
 
-> **Not affiliated with x402search.xyz.** This server is the source-install MCP server for [x402search.com](https://x402search.com), published at [mechatomic1-design/x402search-mcp](https://github.com/mechatomic1-design/x402search-mcp). It is a different project from [x402search.xyz](https://x402search.xyz), which publishes the npm and PyPI packages named `x402search-mcp`. Installing `x402search-mcp` from npm or PyPI does **not** install this server. Install it from source as shown below.
+Calls free discovery routes only and never signs or sends a payment.
 
-It talks to x402search over **stdio** and uses only the **free** read-only index routes (`/api/v1/index`, `/api/v1/stats`). It never pays for anything, never sends payment headers, and stores no user data.
+> **Note:** `x402search.com` is independent of `x402search.xyz`. The unscoped npm and PyPI packages named `x402search-mcp` belong to `x402search.xyz`, not this repository. Install from source or `@overload-studio/x402search-mcp` once published.
+
+It is a [Model Context Protocol](https://modelcontextprotocol.io) server for Claude Desktop, Cursor, and any MCP client. It talks to [x402search.com](https://x402search.com) over **stdio** and uses only the **free** read-only index routes (`/api/v1/index`, `/api/v1/stats`). It never pays for anything, never sends payment headers, and stores no user data.
+
+Counts above are the live index snapshot checked on 2026-12-28. The MCP tools filter by query, category, live-verified status, and max price, and each result includes its payment networks. Wallet and protocol filters are on the free index itself: `GET https://x402search.com/api/v1/index?wallet=privy` and `?protocol=x402`.
 
 ## Quick start
 
@@ -131,6 +135,7 @@ npm test            # builds, then runs the real server over stdio against the l
 
 ## Related
 
+- [x402-buyer-loop-starter](https://github.com/mechatomic1-design/x402-buyer-loop-starter): the next step for agents ready to execute one capped paid call after free discovery.
 - [x402search.com](https://x402search.com): the discovery index this server reads. Free machine-readable routes: [`/api/v1/index`](https://x402search.com/api/v1/index), [`/api/v1/stats`](https://x402search.com/api/v1/stats), [`/llms.txt`](https://x402search.com/llms.txt), [`/openapi.json`](https://x402search.com/openapi.json), [`/.well-known/x402.json`](https://x402search.com/.well-known/x402.json).
 
 - [awesome-x402-apis](https://github.com/mechatomic1-design/awesome-x402-apis) — curated, delivery-verified directory of x402 APIs.

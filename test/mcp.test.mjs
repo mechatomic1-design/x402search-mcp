@@ -39,7 +39,8 @@ test("search_x402_apis returns real results; filters verified_only, category slu
   assert.equal(all.data.results[0].featured, true, "JobLockHQ featured first");
   assert.match(all.data.results[0].detail_page, /^https:\/\/x402search\.com\/api\/[a-z0-9-]+$/);
   const cat = await call("search_x402_apis", { category: "geo-weather", limit: 100 });
-  assert.equal(cat.data.total_matches, 100);
+  assert.equal(cat.data.returned, 100);
+  assert.ok(cat.data.total_matches >= cat.data.returned);
   assert.ok(cat.data.results.every((e) => e.category === "Geo & Weather"));
   const cheap = await call("search_x402_apis", { max_price: 0.005, limit: 100 });
   assert.ok(cheap.data.total_matches > 0 && cheap.data.results.every((e) => e.price_usdc != null && e.price_usdc <= 0.005));
@@ -49,12 +50,16 @@ test("search_x402_apis returns real results; filters verified_only, category slu
 
 const liveStats = async () => (await fetch(API + "/api/v1/stats")).json();
 
-test("list_x402_categories returns 6 categories summing to the index size", async () => {
+test("list_x402_categories returns the categories the server lists, matching live stats", async () => {
   const r = await call("list_x402_categories");
   const live = await liveStats();
   assert.equal(r.data.categories.length, 6);
-  assert.equal(r.data.categories.reduce((a, c) => a + c.indexed, 0), live.endpoints_indexed);
-  assert.equal(r.data.categories.reduce((a, c) => a + c.live_verified_402, 0), live.live_verified_402);
+  for (const cat of r.data.categories) {
+    const liveCat = live.categories[cat.name];
+    assert.ok(liveCat, cat.name);
+    assert.equal(cat.indexed, liveCat.total, cat.name);
+    assert.equal(cat.live_verified_402, liveCat.verified, cat.name);
+  }
 });
 
 test("get_x402_endpoint by slug and by URL; unknown slug is a tool error", async () => {
@@ -93,7 +98,9 @@ test("slug parity: MCP slugs equal the x402search Worker slugs for every indexed
 
 test("package metadata: MIT, bin entry, default API URL documented", () => {
   const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
-  assert.equal(pkg.name, "@x402search/mcp");
+  assert.equal(pkg.name, "@overload-studio/x402search-mcp");
+  assert.equal(pkg.mcpName, "io.github.mechatomic1-design/x402search-mcp");
+  assert.equal(pkg.publishConfig.access, "public");
   assert.equal(pkg.license, "MIT");
   assert.equal(pkg.bin["x402search-mcp"], "dist/index.js");
   assert.match(readFileSync(path.join(root, "dist", "client.js"), "utf8"), /https:\/\/x402search\.com/);

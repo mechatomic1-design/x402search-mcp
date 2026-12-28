@@ -1,16 +1,42 @@
 {
-  "name": "@x402search/mcp",
+  "name": "@overload-studio/x402search-mcp",
   "version": "1.0.0",
-  "description": "Model Context Protocol (MCP) server for x402search: discover live-verified pay-per-call x402 APIs for AI agents.",
+  "description": "Read-only MCP server for x402search.com. Discovers live-verified pay-per-call x402 APIs for AI agents and never signs or sends a payment.",
   "license": "MIT",
   "type": "module",
   "main": "dist/index.js",
-  "bin": { "x402search-mcp": "dist/index.js" },
-  "files": ["dist", "README.md", "LICENSE"],
-  "keywords": ["mcp", "model-context-protocol", "x402", "ai-agents", "micropayments", "usdc"],
-  "engines": { "node": ">=20" },
+  "bin": {
+    "x402search-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "mcpName": "io.github.mechatomic1-design/x402search-mcp",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mechatomic1-design/x402search-mcp.git"
+  },
+  "homepage": "https://x402search.com",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "x402",
+    "ai-agents",
+    "micropayments",
+    "usdc"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json --strict && cp src/slugs.mjs dist/slugs.mjs",
+    "prepublishOnly": "npm run build",
     "start": "node dist/index.js",
     "typecheck": "tsc -p tsconfig.json --strict --noEmit",
     "test": "npm run build && node --test test/*.test.mjs"

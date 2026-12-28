@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mechatomic1-design/x402search-mcp",
+  "title": "x402search MCP",
+  "description": "Read-only MCP server for x402search.com discovery. Never signs or sends a payment.",
+  "version": "1.0.0",
+  "websiteUrl": "https://x402search.com",
+  "repository": {
+    "url": "https://github.com/mechatomic1-design/x402search-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@overload-studio/x402search-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
