@@ -1,5 +1,7 @@
 # x402search MCP server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-mechatomic1-design-x402search-mcp-3c678d89/badge.svg)](https://www.tensorblock.co/mcp/servers/github-mechatomic1-design-x402search-mcp-3c678d89)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![x402search MCP server on Glama](https://glama.ai/mcp/servers/mechatomic1-design/x402search-mcp/badges/score.svg)](https://glama.ai/mcp/servers/mechatomic1-design/x402search-mcp)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/mechatomic1-design/x402search-mcp)
