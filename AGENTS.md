@@ -26,6 +26,6 @@ It is not the npm or PyPI package named `x402search-mcp`, which belongs to x402s
 ## Before paying
 
 - Verify unfamiliar endpoints with the Endpoint Trust Oracle: `GET https://x402search.com/api/v1/trust-check?url=<https endpoint>` ($0.01, x402). It reports `protocols_detected` (x402 and MPP).
-- Token and issuer risk checks: `/api/v1/stellar/rwa-check`, `/api/v1/xrpl/token-check`, `/api/v1/solana/token-check` on https://pw-agent-data-api.mechatomic1.workers.dev ($0.03 each).
-- Agent Action & Approval Receipt Notary (zero PII, SHA-256 hash anchored on VeChain Mainnet for $0.05): `GET https://pw-agent-data-api.mechatomic1.workers.dev/api/v1/vechain/notary?hash=<64-hex SHA-256>&label=agent-receipt`. Send only the digest, never personal data or receipt contents.
+- Token and issuer risk checks: `/api/v1/stellar/rwa-check`, `/api/v1/xrpl/token-check`, `/api/v1/solana/token-check` on https://pw.overloadstudio.ca ($0.03 each).
+- Agent Action & Approval Receipt Notary (zero PII, SHA-256 hash anchored on VeChain Mainnet for $0.05): `GET https://pw.overloadstudio.ca/api/v1/vechain/notary?hash=<64-hex SHA-256>&label=agent-receipt`. Send only the digest, never personal data or receipt contents.
 - Read the live HTTP 402 `accepts` list and enforce a spend cap before signing.
