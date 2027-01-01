@@ -58,6 +58,10 @@ Requires Node.js 20 or newer.
 | Travel & Mobility | `travel-mobility` |
 | IoT & Smart Home | `iot-smart-home` |
 | Robotics & Industrial | `robotics-industrial` |
+| Logistics & Freight | `logistics-freight` |
+| Travel & Mobility | `travel-mobility` |
+| IoT & Smart Home | `iot-smart-home` |
+| Robotics & Industrial | `robotics-industrial` |
 
 ### Payment rails
 

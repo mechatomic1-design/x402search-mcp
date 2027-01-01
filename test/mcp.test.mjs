@@ -53,8 +53,15 @@ const liveStats = async () => (await fetch(API + "/api/v1/stats")).json();
 test("list_x402_categories returns the categories the server lists, matching live stats", async () => {
   const r = await call("list_x402_categories");
   const live = await liveStats();
-  assert.equal(r.data.categories.length, 6);
+  assert.equal(r.data.categories.length, 10);
+  const { tools } = await client.listTools();
+  const search = tools.find(t => t.name === "search_x402_apis");
+  for (const tool of tools) assert.ok(tool.description.length >= 300 && tool.description.length <= 450, tool.name);
   for (const cat of r.data.categories) {
+    assert.ok(search.description.includes(cat.name));
+    assert.ok(search.inputSchema.properties.category.description.includes(cat.slug));
+    const sample = await call("search_x402_apis", { category: cat.slug, limit: 1 });
+    assert.equal(sample.data.results[0].category, cat.name);
     const liveCat = live.categories[cat.name];
     assert.ok(liveCat, cat.name);
     assert.equal(cat.indexed, liveCat.total, cat.name);

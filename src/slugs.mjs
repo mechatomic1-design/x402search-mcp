@@ -6,6 +6,10 @@ export const CATEGORY_SLUGS = {
   "Finance & Markets": "finance-markets",
   "Developer & Infra": "developer-infra",
   "Geo & Weather": "geo-weather",
+  "Logistics & Freight": "logistics-freight",
+  "Travel & Mobility": "travel-mobility",
+  "IoT & Smart Home": "iot-smart-home",
+  "Robotics & Industrial": "robotics-industrial",
 };
 export const CATEGORY_ORDER = Object.keys(CATEGORY_SLUGS);
 const LEGACY = { "public & legal data": "Public & Gov Data", "public & gov data": "Public & Gov Data", ai: "AI & LLMs", "ai & llms": "AI & LLMs", crypto: "Finance & Markets", "finance & markets": "Finance & Markets", infrastructure: "Developer & Infra", "developer & infra": "Developer & Infra", "search & scraping": "Search & Scraping", "geo & weather": "Geo & Weather" };
